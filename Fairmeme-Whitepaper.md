@@ -1,4 +1,4 @@
-# FAIR.MEME
+# FairMeme
 
 ## A Protocol-Enforced Fair Launch Standard for Solana Memecoins
 
@@ -16,7 +16,7 @@
 
 **Abstract**
 
-We present FAIR.MEME, a decentralized launchpad protocol on Solana that enforces fairness constraints at the smart contract level rather than at the application layer. The central contribution is the **Fair Score** — a transparent, real-time, onchain-verifiable composite metric that quantifies the structural risk of any memecoin launch across four dimensions: protocol integrity, distribution health, behavioral signals, and liquidity soundness. We argue that no amount of identity verification or platform-level moderation can substitute for cryptographic constraints enforced by immutable program logic.
+We present FairMeme, a decentralized launchpad protocol on Solana that enforces fairness constraints at the smart contract level rather than at the application layer. The central contribution is the **Fair Score** — a transparent, real-time, onchain-verifiable composite metric that quantifies the structural risk of any memecoin launch across four dimensions: protocol integrity, distribution health, behavioral signals, and liquidity soundness. We argue that no amount of identity verification or platform-level moderation can substitute for cryptographic constraints enforced by immutable program logic.
 
 -----
 
@@ -69,7 +69,7 @@ The memecoin market on Solana processed over $2 billion in daily volume at its p
 
 Platforms like Pump.fun democratized token creation and achieved genuine product-market fit. They proved that a large, liquid market for speculative community tokens could exist. What they did not solve — and did not attempt to solve — is the alignment problem between token creators and token buyers.
 
-This paper presents FAIR.MEME, a protocol that reframes the fairness problem: instead of trusting creators or verifying identities, we make certain behaviors **structurally impossible** through smart contract constraints, and make all remaining risk **legible** through a transparent, real-time scoring system.
+This paper presents FairMeme, a protocol that reframes the fairness problem: instead of trusting creators or verifying identities, we make certain behaviors **structurally impossible** through smart contract constraints, and make all remaining risk **legible** through a transparent, real-time scoring system.
 
 ### 1.1 Problem Statement
 
@@ -91,7 +91,7 @@ A common response to these problems is to require identity verification of token
 
 ### 1.3 Our Approach
 
-FAIR.MEME is built on two complementary ideas: **cryptographic constraint** and **behavioral transparency**.
+FairMeme is built on two complementary ideas: **cryptographic constraint** and **behavioral transparency**.
 
 Where a behavior is harmful and preventable, we prevent it at the contract level. Where it is detectable but not preventable, we measure it in real time and surface it to all participants through the Fair Score. Where it is neither preventable nor fully detectable, we are honest about that limitation.
 
@@ -226,7 +226,7 @@ This provides a critical trust property: buyers can verify the airdrop distribut
 
 ### 3.6 Bonding Curve Design
 
-FAIR.MEME supports three bonding curve shapes, configurable at launch:
+FairMeme supports three bonding curve shapes, configurable at launch:
 
 ```
 Linear:       P(x) = a·x + b
@@ -376,11 +376,11 @@ FairScore ∈ [0, 100] after all caps and penalties
 
 ## 5. Game Theory
 
-### Why Honest Founders Prefer FAIR.MEME
+### Why Honest Founders Prefer FairMeme
 
 The Fair Score creates a signaling equilibrium where good behavior is incentivized and bad behavior is costly — without requiring trust in any party.
 
-Consider the decision of a token creator with genuinely good intentions. On Pump.fun, their token is indistinguishable from a rug pull until it fails to rug. On FAIR.MEME, they can *credibly signal* their commitment by locking their allocation for 365 days — a signal that costs nothing if they intended to hold anyway, but would be extremely costly to a scammer who plans to sell immediately.
+Consider the decision of a token creator with genuinely good intentions. On Pump.fun, their token is indistinguishable from a rug pull until it fails to rug. On FairMeme, they can *credibly signal* their commitment by locking their allocation for 365 days — a signal that costs nothing if they intended to hold anyway, but would be extremely costly to a scammer who plans to sell immediately.
 
 This is the classic economic mechanism of **costly signaling**: the cost of a signal to the honest sender approaches zero, while the cost to the dishonest sender is prohibitive. Vesting locks, LP burns, and mint revocations are all costless to a creator who was never going to extract value. They are highly costly to one who was.
 
@@ -396,7 +396,7 @@ The residual problem is off-chain coordination. No on-chain mechanism can preven
 
 ### 6.1 Anchor Programs
 
-FAIR.MEME consists of four Anchor programs deployed on Solana mainnet-beta:
+FairMeme consists of four Anchor programs deployed on Solana mainnet-beta:
 
 **`fair_launch`** (~1,800 lines Rust) — The core program. Handles token creation, bonding curve initialization, and all buy/sell instructions with integrated whale cap, launch delay, and exit tax logic.
 
@@ -412,13 +412,13 @@ Key instructions: `initialize_launch`, `buy`, `sell`, `graduate`.
 
 The Fair Score requires off-chain computation — graph analysis of the wallet cluster network and entropy computation over transaction history cannot be done efficiently within Solana’s compute limits.
 
-The Score Oracle is a trusted indexer operated by the FAIR.MEME team in v1, with a migration path to a decentralized oracle network (Switchboard) in v2. The oracle reads Solana transaction history, computes the Fair Score components, and submits updates to the `fair_score_registry` program.
+The Score Oracle is a trusted indexer operated by the FairMeme team in v1, with a migration path to a decentralized oracle network (Switchboard) in v2. The oracle reads Solana transaction history, computes the Fair Score components, and submits updates to the `fair_score_registry` program.
 
 > **Acknowledged limitation:** The oracle dependency is a centralization vector in v1. The protocol is designed to function without it — the four on-chain constraint mechanisms operate independently. The Fair Score is additional signal, not a gate. We publish the oracle source code and commit to a decentralization timeline.
 
 ### 6.3 Security Considerations
 
-**Program upgrade authority:** All FAIR.MEME programs are deployed with upgrade authority set to a 4-of-7 multisig at launch, with a plan to upgrade to a DAO-controlled program authority in Q3 2026.
+**Program upgrade authority:** All FairMeme programs are deployed with upgrade authority set to a 4-of-7 multisig at launch, with a plan to upgrade to a DAO-controlled program authority in Q3 2026.
 
 **PDA validation:** All program accounts are derived from deterministic seeds including the token mint address. This prevents substitution attacks where a malicious account is passed in place of the expected program account.
 
@@ -430,7 +430,7 @@ The Score Oracle is a trusted indexer operated by the FAIR.MEME team in v1, with
 
 ## 7. Competitive Analysis
 
-|Feature                  |Pump.fun|Moonshot   |LetsBonk|FAIR.MEME   |
+|Feature                  |Pump.fun|Moonshot   |LetsBonk|FairMeme    |
 |-------------------------|--------|-----------|--------|------------|
 |Founder vesting enforced |✗       |✗          |✗       |✓ onchain   |
 |Whale cap at launch      |✗       |opt-in     |✗       |✓ enforced  |
@@ -442,7 +442,7 @@ The Score Oracle is a trusted indexer operated by the FAIR.MEME team in v1, with
 |KYC requirement          |✗       |opt-in     |✗       |✗ never     |
 |Open source              |partial |✗          |✗       |✓ Apache 2.0|
 
-Every anti-scam mechanism on FAIR.MEME is the first in its category among major Solana launchpads. The competitive advantage is not easily replicated: the Fair Score algorithm requires months of calibration data to be meaningful, and immutable programs cannot be “upgraded” to add these features retroactively on existing platforms.
+Every anti-scam mechanism on FairMeme is the first in its category among major Solana launchpads. The competitive advantage is not easily replicated: the Fair Score algorithm requires months of calibration data to be meaningful, and immutable programs cannot be “upgraded” to add these features retroactively on existing platforms.
 
 -----
 
@@ -487,15 +487,15 @@ Every anti-scam mechanism on FAIR.MEME is the first in its category among major 
 
 ## 9. Conclusion
 
-The memecoin market does not need to be cleaned up. It needs to be made legible. FAIR.MEME does not prevent gambling — it prevents cheating.
+The memecoin market does not need to be cleaned up. It needs to be made legible. FairMeme does not prevent gambling — it prevents cheating.
 
 We have shown that the three primary failure modes of memecoin launches — rug pulls, coordinated pumps, and bot sniping — are addressable through combinations of smart contract constraints and transparent behavioral measurement. None of these solutions require identity verification, platform trust, or centralized moderation.
 
 The Fair Score is the central innovation. It transforms opaque structural risk into a real-time, verifiable, universally comparable number. A token that scored 94 at launch and now scores 71 tells a story — a story visible to every participant simultaneously, not just to insiders. This information symmetry is the core value proposition.
 
-The memecoin market has demonstrated genuine demand for speculative community tokens. The problem is not the demand — it is the structural asymmetry between sophisticated actors who understand the risks and retail participants who do not. FAIR.MEME’s thesis is that this asymmetry is not fundamental to the market; it is an artifact of insufficient tooling.
+The memecoin market has demonstrated genuine demand for speculative community tokens. The problem is not the demand — it is the structural asymmetry between sophisticated actors who understand the risks and retail participants who do not. FairMeme’s thesis is that this asymmetry is not fundamental to the market; it is an artifact of insufficient tooling.
 
-> This whitepaper describes a protocol in pre-deployment phase. Smart contract code will be published on GitHub and submitted for external audit before mainnet deployment. The Fair Score algorithm and all scoring weights are subject to revision based on testnet data. Participation in memecoin markets involves substantial financial risk. FAIR.MEME reduces certain structural risks — it does not eliminate market risk.
+> This whitepaper describes a protocol in pre-deployment phase. Smart contract code will be published on GitHub and submitted for external audit before mainnet deployment. The Fair Score algorithm and all scoring weights are subject to revision based on testnet data. Participation in memecoin markets involves substantial financial risk. FairMeme reduces certain structural risks — it does not eliminate market risk.
 
 -----
 
@@ -503,7 +503,7 @@ The memecoin market has demonstrated genuine demand for speculative community to
 
 F1 and F3 each receive 30% weight because they address the two highest-impact attack vectors: protocol-level rug (F1) and behavioral coordination (F3). F2 at 25% addresses distribution concentration, which is detectable but harder to prevent at the contract level. F4 at 15% addresses liquidity mechanics, which are important but second-order relative to the other factors.
 
-These weights were derived from a qualitative analysis of 200 failed token launches on Pump.fun between January and June 2025, categorized by primary failure mode. They will be recalibrated using FAIR.MEME mainnet data after 90 days of operation.
+These weights were derived from a qualitative analysis of 200 failed token launches on Pump.fun between January and June 2025, categorized by primary failure mode. They will be recalibrated using FairMeme mainnet data after 90 days of operation.
 
 ## Appendix B — Switchboard VRF Integration
 
@@ -511,7 +511,7 @@ The anti-bot launch delay uses Switchboard’s on-chain VRF to generate a verifi
 
 ## Appendix C — Protocol Fee Structure
 
-FAIR.MEME charges a 0.05 SOL creation fee and a 0.5% platform fee on bonding curve buy transactions. 50% of the platform fee goes to the protocol treasury. The remaining 50% is split: 25% to the Score Oracle operational fund and 25% to a community grants program for tooling development.
+FairMeme charges a 0.05 SOL creation fee and a 0.5% platform fee on bonding curve buy transactions. 50% of the platform fee goes to the protocol treasury. The remaining 50% is split: 25% to the Score Oracle operational fund and 25% to a community grants program for tooling development.
 
 -----
 
@@ -559,6 +559,6 @@ Penalties (additive):
 
 -----
 
-*FAIR.MEME Whitepaper v1.0 · Pre-publication draft · Not investment advice*
+*FairMeme Whitepaper v1.0 · Pre-publication draft · Not investment advice*
 *Smart contract code pending audit · All protocol parameters subject to change before mainnet deployment*
 *Contact: fairmeme.app · Apache 2.0 License*
